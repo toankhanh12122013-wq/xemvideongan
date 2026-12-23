@@ -1,0 +1,61 @@
+MINDFUL SCREEN — KHÔI PHỤC ĐÚNG BẢN GỐC, LƯU NEON PHÍA SAU
+==========================================================
+
+Bản này dùng NGUYÊN file index.html gốc đang chạy tại
+quanlyvideomindfulscreennc.vercel.app (đã đối chiếu khớp từng byte với
+file trong zip thầy gửi). Giao diện, tab, nút, câu hỏi, Cây Hạnh Phúc,
+thống kê, DBSCAN, xuất CSV, Google Sheet... giữ nguyên như bản gốc.
+Phần mới chỉ nằm phía sau: mỗi lần bản gốc lưu dữ liệu, hệ thống đồng bộ
+toàn bộ dữ liệu, bộ câu hỏi và kết quả học sinh lên Neon của project
+xemvideongan. Mở máy khác, dữ liệu mới nhất trên Neon được nạp vào
+đúng giao diện gốc.
+
+KHÔNG cần tạo Neon mới, KHÔNG đổi DATABASE_URL, KHÔNG chạy SQL
+(app tự tạo 3 bảng mindful_state, mindful_questions, mindful_results).
+Mật khẩu Nhóm nghiên cứu vẫn là mật khẩu trong bản gốc/Cài đặt như cũ;
+ADMIN_PASSWORD đã đặt trên Vercel cũng được chấp nhận phía máy chủ.
+Các bảng msv_ của bản động trước không còn dùng, để nguyên không sao.
+
+------------------------------------------------------------
+TẢI ĐÈ LÊN GITHUB (repo của xemvideongan, bằng trình duyệt)
+------------------------------------------------------------
+1. Giải nén zip này.
+2. Vào repo GitHub của project xemvideongan -> Add file -> Upload files.
+3. Kéo thả TOÀN BỘ nội dung đã giải nén vào:
+   app, lib, public, package.json, package-lock.json, next.config.mjs,
+   tsconfig.json, eslint.config.mjs, chay-trong-neon.sql, HUONG-DAN.txt.
+   Khi GitHub hỏi ghi đè file trùng tên, chọn ghi đè.
+4. Bấm Commit changes.
+5. QUAN TRỌNG — xoá đúng 1 file cũ:
+   vào thư mục app -> bấm file page.tsx -> bấm biểu tượng thùng rác
+   (Delete file) -> Commit changes.
+   File này là giao diện bản động trước; không xoá thì trang chủ
+   xung đột và Vercel build lỗi. Chỉ xoá app/page.tsx, không xoá gì khác.
+   (Lần deploy ngay sau bước 4 có thể báo lỗi vì page.tsx còn đó;
+   xoá xong ở bước này Vercel tự deploy lại là hết.)
+6. Chờ Vercel Ready, mở xemvideongan.vercel.app, bấm Ctrl+F5.
+   Thấy đúng màn hình gốc: 🌱 MINDFUL SCREEN — Quản lý xem video ngắn,
+   hai nút Tôi là Học Sinh / Tôi là Nhóm Nghiên Cứu là đạt.
+
+------------------------------------------------------------
+KIỂM TRA LƯU NEON (1 vòng)
+------------------------------------------------------------
+1. Vào Nhóm nghiên cứu bằng mật khẩu gốc, mở tab Học sinh & PIN,
+   sửa thử giới hạn phút của 1 em rồi lưu (hoặc giữ nguyên, chỉ đăng nhập
+   cũng đã đồng bộ lần đầu).
+2. Mở trang bằng cửa sổ ẩn danh hoặc điện thoại: đăng nhập học sinh
+   bằng lớp + tên + PIN như bản gốc, ghi thử 1 nhật ký hoặc làm 1 bộ
+   trắc nghiệm.
+3. Quay lại máy giáo viên, tải lại trang (Ctrl+F5), vào Tổng hợp lớp /
+   Hộp báo cáo / Thống kê kiểm tra dữ liệu vừa ghi đã hiện.
+   Hiện đủ là Neon đã lưu và nạp lại đúng.
+
+LƯU Ý
+- Lần đầu sau khi tải đè, dữ liệu trên Neon trống: máy nào đăng nhập
+  trước (giáo viên hoặc học sinh) sẽ đưa dữ liệu bản gốc trên máy đó
+  lên Neon làm dữ liệu chung. Thầy nên đăng nhập Nhóm nghiên cứu trên
+  máy đang có dữ liệu đúng nhất trước, rồi mới cho học sinh vào.
+- Học sinh chỉ đồng bộ được phần dữ liệu của chính mình; máy chủ
+  kiểm tra PIN/mật khẩu trước khi ghi.
+- Nếu mất mạng, bản gốc vẫn lưu trên máy như cũ và tự thử đồng bộ lại;
+  không nên xoá dữ liệu trình duyệt trước khi có mạng trở lại.
