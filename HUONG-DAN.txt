@@ -59,3 +59,28 @@ LƯU Ý
   kiểm tra PIN/mật khẩu trước khi ghi.
 - Nếu mất mạng, bản gốc vẫn lưu trên máy như cũ và tự thử đồng bộ lại;
   không nên xoá dữ liệu trình duyệt trước khi có mạng trở lại.
+
+------------------------------------------------------------
+BẢN RÀ SOÁT 23/12/2026 — MỌI HÀNH ĐỘNG HỌC SINH Ở NHÀ
+------------------------------------------------------------
+Giao diện và nội dung giữ nguyên bản gốc, không thêm tab/nút/chữ nào.
+Phía sau, tất cả hành động của học sinh đều lưu Neon và giáo viên xem
+được trong các tab gốc (Tổng hợp lớp, Hộp báo cáo, Nghiên cứu,
+Thống kê & Biểu đồ, Chấm điểm Cây Hạnh Phúc):
+- Nhật ký xem (thêm/xoá), Dừng 10 giây, Đổi 15 phút, Thử thách 7 ngày
+  (bắt đầu, tích từng ngày), phản tư/phản hồi cuối ngày, báo cáo tuần.
+- Trắc nghiệm Bộ A/B, SAS-SV, vận dụng, tự đánh giá tiến bộ, hiệu quả
+  can thiệp: lưu điểm, từng câu chọn và bộ câu hỏi.
+- Tình huống tương tác Trước/Sau: bản gốc chỉ hiện nhận xét, không lưu;
+  bản này ghi thêm lựa chọn của từng em phía sau (bảng mindful_results,
+  result_type = 'scenario').
+- Đăng nhập, bắt đầu Dừng 10 giây/Đổi 15 phút cũng được ghi phía sau
+  (result_type = 'action').
+Mỗi hành động có một dòng riêng trong bảng mindful_results
+(log, pause, swap, reflection, report, scenario, action, challenge,
+các loại trắc nghiệm, choice từng câu) để đối chiếu khi cần.
+Nhiều em lưu cùng lúc không ghi đè lẫn nhau; giáo viên mở trang lâu
+cũng không ghi đè mất hành động học sinh vừa lưu, và trang giáo viên
+tự cập nhật dữ liệu mới khoảng 30 giây một lần (không cần tải lại).
+Mất mạng: dữ liệu giữ trên máy học sinh, có mạng lại tự gửi lên,
+mở lại trang không bị ghi đè mất phần chưa gửi.
